@@ -1,0 +1,26 @@
+name: DevOps CI Workflow
+
+on:
+  push:
+    branches:
+      - main
+
+env:
+  PROJECT_NAME: DevOps-GitHub-Actions
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v3
+
+      - name: Display Repository Info
+        run: |
+          echo "Repository Name: $PROJECT_NAME"
+          echo "Triggered by: ${{ github.actor }}"
+          echo "Branch: ${{ github.ref }}"
+
+      - name: Run Sample Command
+        run: echo "GitHub Actions workflow executed successfully!"
